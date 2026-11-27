@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Colour tokens: light by default, dark when the device is set to dark mode */
+:root {
+  --bg: #DFF3E2;
+  --surface: #F6FCF7;
+  --ink: #10261A;
+  --muted: #3F5E4B;
+  --line: #B7D8BF;
+  --accent: #1F7A3E;
+  --accent-ink: #FFFFFF;
+  --gold: #E8A317;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0C1A12;
+    --surface: #12251A;
+    --ink: #E3F4E8;
+    --muted: #9CBBA6;
+    --line: #24412F;
+    --accent: #6FD08C;
+    --accent-ink: #0C1A12;
+    color-scheme: dark;
+  }
+}
+
+/* Makes the tokens available as Tailwind classes: bg-surface, text-muted, border-line, etc. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-gold: var(--gold);
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
